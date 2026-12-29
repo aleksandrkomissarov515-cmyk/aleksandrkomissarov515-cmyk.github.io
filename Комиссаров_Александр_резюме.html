@@ -41,7 +41,6 @@
   }
   .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-  /* ---------- HERO ---------- */
   .hero { min-height: 92vh; min-height: 92svh; display: flex; align-items: center; position: relative; padding: 64px 0 40px; }
   .hero-grid { display: grid; grid-template-columns: 1.5fr 0.9fr; gap: 48px; align-items: center; width: 100%; }
   .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
@@ -75,6 +74,7 @@
   .contacts { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 26px; animation: fadeUp 0.8s 0.55s ease both; }
   .contacts a, .contacts span { color: var(--text); text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
   .contacts a:hover { color: var(--accent); }
+  .contacts .ico { font-size: 14px; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; animation: fadeUp 0.8s 0.65s ease both; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 14px;
@@ -87,7 +87,6 @@
   .btn-ghost:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.09); }
   .btn svg { width: 18px; height: 18px; }
 
-  /* фото — квадратный кроп */
   .photo-wrap { display: flex; justify-content: center; animation: fadeUp 0.9s 0.3s ease both; }
   .photo-frame {
     position: relative; width: 216px; border-radius: 22px;
@@ -108,7 +107,6 @@
   }
   @keyframes pulse { 0%, 100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.03); } }
 
-  /* ---------- METRICS ---------- */
   .metrics { padding: 30px 0 10px; }
   .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
   .metric {
@@ -119,7 +117,6 @@
   .metric .num { font-size: clamp(22px, 2.8vw, 32px); font-weight: 800; color: #fff; letter-spacing: -0.5px; }
   .metric .label { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
-  /* ---------- SECTIONS ---------- */
   section { padding: 56px 0; }
   .section-title { font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin-bottom: 8px; letter-spacing: -0.4px; }
   .section-sub { color: var(--muted); margin-bottom: 30px; max-width: 720px; }
@@ -245,7 +242,6 @@
 
   @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* ---------- АДАПТИВ ---------- */
   @media (max-width: 900px) {
     .hero { min-height: auto; padding: 44px 0 32px; }
     .hero-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -303,33 +299,81 @@
 
   /* ---------- ПЕЧАТЬ / PDF ---------- */
   @media print {
-    @page { margin: 14mm; }
-    body { background: #fff !important; color: #111 !important; }
-    .bg-glow, .to-top, .cta-row, .badge-row, .hero .contacts { display: none !important; }
-    .hero { min-height: auto; padding: 0 0 16px; }
-    .container { max-width: 100%; padding: 0; }
-    h1 { background: none !important; -webkit-text-fill-color: #111 !important; color: #111 !important; }
-    .hero-sub, .contacts a, .contacts span, .section-sub, .job li, .case p, .case li,
-    .result p, .profile-card, .metric .label, .principle, .invite p, .award p,
-    .edu-card p, .portfolio-card p, .foot-note, .conditions { color: #333 !important; }
-    .metric .num, .job-head h3, .portfolio-card h3, .profile-card b, .result p b, .job li b { color: #111 !important; }
-    .metric, .award, .profile-card, .invite, .result, .principle, .skill-group,
-    .edu-card, .portfolio-card, .job, .chip { background: #fff !important; border-color: #ccc !important; }
-    .conditions .cond-salary { background: #fff !important; border-color: #ccc !important; color: #111 !important; }
-    .conditions .cond-salary b { color: #111 !important; }
-    .chip { color: #111 !important; }
-    .timeline::before { background: #999 !important; }
+    @page { size: A4; margin: 10mm 11mm; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: #fff !important; color: #1a1a1a !important; }
+    body * { color: #222 !important; text-shadow: none !important; }
+
+    .bg-glow, .to-top, .cta-row, .badge-row, .ico,
+    .award .icon, .invite .dot, .portfolio-card .icon { display: none !important; }
+
+    .hero { min-height: auto !important; padding: 0 0 10px !important; display: block !important; }
+    .hero-grid { display: grid !important; grid-template-columns: 1fr 125px !important; gap: 12px !important; align-items: start !important; }
+    .photo-wrap { display: block !important; order: 0 !important; animation: none !important; }
+    .photo-frame { width: 120px !important; padding: 0 !important; background: none !important; box-shadow: none !important; animation: none !important; }
+    .photo-frame img { width: 120px !important; height: 120px !important; border-radius: 8px !important; }
+    .photo-frame::after { display: none !important; }
+
+    .container { max-width: 100% !important; padding: 0 !important; }
+    h1 { background: none !important; -webkit-text-fill-color: #000 !important; color: #000 !important; font-size: 26px !important; }
+    h1, h2, h3, h4, b, strong, .metric .num { color: #000 !important; }
+    .section-title { font-size: 15pt !important; margin: 14px 0 5px !important; padding-bottom: 3px !important; border-bottom: 1px solid #cbd5e1 !important; break-after: avoid !important; }
+    .title-accent { color: #1e40af !important; }
+    .section-sub { color: #444 !important; font-size: 10pt !important; margin: 0 0 8px !important; }
+    section { padding: 10px 0 !important; }
+
+    .hero-sub { font-size: 11pt !important; color: #222 !important; max-width: none !important; }
+    .hero-sub b, .profile-card b, .result p b, .job li b, .case li b, .edu-card p b { color: #000 !important; }
+    .exec li { font-size: 10.5pt !important; color: #222 !important; }
+    .exec li::before { color: #1e40af !important; }
+
+    .contacts { display: flex !important; flex-wrap: wrap !important; gap: 6px 14px !important; margin-top: 8px !important; }
+    .contacts a, .contacts span { font-size: 9.5pt !important; color: #222 !important; }
+
+    .metrics-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; }
+    .metric { background: #f8fafc !important; border: 1px solid #d0d7e2 !important; padding: 8px 6px !important; break-inside: avoid !important; }
+    .metric .num { font-size: 15px !important; white-space: nowrap !important; }
+    .metric .label { font-size: 9pt !important; color: #444 !important; }
+
+    .profile-card, .result, .award, .invite, .principle, .skill-group, .edu-card, .portfolio-card,
+    .job, .chip {
+      background: #fff !important; border: 1px solid #d0d7e2 !important; box-shadow: none !important;
+    }
+    .profile-card { padding: 14px !important; font-size: 10.5pt !important; }
+    .profile-card p + p { margin-top: 8px !important; }
+    .award, .invite, .principle, .skill-group, .edu-card, .portfolio-card { padding: 10px 12px !important; break-inside: avoid !important; }
+    .result { padding: 10px 12px !important; border-left: 3px solid #2a8f6f !important; break-inside: avoid !important; }
+    .result p, .case p, .case li, .job li, .principle, .invite p, .award p, .edu-card p, .portfolio-card p { font-size: 10pt !important; color: #333 !important; }
+    .award h3 { color: #7c5c00 !important; }
+    .job { padding: 0 !important; border: none !important; break-inside: auto !important; }
+    .job-head { break-after: avoid !important; }
+    .job-head .dates, .job-company { color: #555 !important; font-size: 9.5pt !important; }
+    .ladder { color: #1e3a8a !important; background: #eef2ff !important; border: 1px solid #c7d2fe !important; }
+    .case { border-left: 2px solid #cbd5e1 !important; }
+    .case b { color: #0f5132 !important; }
+    .timeline { padding-left: 20px !important; }
+    .timeline::before { background: #cbd5e1 !important; }
+    .job::before { background: #2a8f6f !important; box-shadow: none !important; }
+
+    .chip { color: #111 !important; background: #f3f4f6 !important; border: 1px solid #cbd5e1 !important; }
+    .chip.hot { color: #065f46 !important; background: #ecfdf5 !important; border-color: #6ee7b7 !important; }
+
+    .conditions { display: flex !important; flex-wrap: wrap !important; gap: 8px 12px !important; color: #333 !important; }
+    .conditions span { font-size: 10pt !important; color: #333 !important; }
+    .cond-salary { color: #5c3d00 !important; background: #fff8e1 !important; border: 1px solid #d4a72c !important; }
+    .cond-salary b { color: #000 !important; }
+    .foot-note { color: #555 !important; font-size: 9pt !important; }
+    .footer-cta { padding: 14px 0 0 !important; }
+    .footer-cta h2 { font-size: 14pt !important; }
     .reveal { opacity: 1 !important; transform: none !important; }
-    a { color: #111 !important; text-decoration: none; }
-    section { padding: 22px 0; }
-    .result, .job, .metric, .award, .principle, .invite, .skill-group, .edu-card, .portfolio-card { break-inside: avoid; }
+    a { color: #1e40af !important; text-decoration: none !important; }
+    .job, .result, .metric, .award, .principle, .invite, .skill-group, .edu-card, .portfolio-card { page-break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 <div class="bg-glow"></div>
 
-<!-- ================= HERO ================= -->
 <header class="hero">
   <div class="container hero-grid">
     <div>
@@ -348,20 +392,20 @@
         Снимаю с команды рутину AI-решениями: хаос → управляемый контур.
       </p>
       <ul class="exec">
-        <li>8+ госсистем и 56 городских округов МО — от требований до приёмки заказчиком</li>
+        <li>8+ систем для госсектора и 56 городских округов МО — от требований до приёмки заказчиком</li>
         <li>Команда 35 человек: процессы, найм (30+ собеседований, 20+ нанял лично) и регламенты</li>
         <li>AI в продакшене: −80% рутины — 2 ч → 2 мин, 4 ч → 1 мин</li>
       </ul>
       <div class="contacts">
-        <a href="tel:+79166296484">📞 +7 916 629-64-84 (MAX)</a>
-        <a href="mailto:alex_komissarov90@bk.ru">✉️ alex_komissarov90@bk.ru</a>
-        <a href="https://t.me/xoks118" target="_blank" rel="noopener">💬 Telegram @xoks118</a>
-        <span>📍 Москва и МО · 36 лет · удалённо (готов к редким встречам в офисе)</span>
+        <a href="tel:+79166296484"><span class="ico">📞</span> +7 916 629-64-84 (MAX)</a>
+        <a href="mailto:alex_komissarov90@bk.ru"><span class="ico">✉️</span> alex_komissarov90@bk.ru</a>
+        <a href="https://t.me/xoks118" target="_blank" rel="noopener"><span class="ico">💬</span> Telegram @xoks118</a>
+        <span><span class="ico">📍</span> Москва и МО · 36 лет · удалённо (готов к редким встречам в офисе)</span>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="#" id="btn-download">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Скачать резюме (DOC)
+          Скачать Word (.docx)
         </a>
         <a class="btn btn-ghost" href="#" id="btn-pdf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -378,7 +422,6 @@
   </div>
 </header>
 
-<!-- ================= МЕТРИКИ ================= -->
 <div class="metrics">
   <div class="container metrics-grid">
     <div class="metric reveal"><div class="num" data-count="18">0</div><div class="label">лет в ИТ</div></div>
@@ -392,7 +435,6 @@
   </div>
 </div>
 
-<!-- ================= ПРИЗНАНИЕ ================= -->
 <section id="awards">
   <div class="container">
     <h2 class="section-title reveal">Признание <span class="title-accent">и награды</span></h2>
@@ -405,7 +447,6 @@
   </div>
 </section>
 
-<!-- ================= ПРОФИЛЬ ================= -->
 <section id="profile">
   <div class="container">
     <h2 class="section-title reveal">Профиль</h2>
@@ -418,7 +459,6 @@
   </div>
 </section>
 
-<!-- ================= ЧТО Я ЗАКРЫВАЮ ================= -->
 <section id="value">
   <div class="container">
     <h2 class="section-title reveal">Что я <span class="title-accent">закрываю</span></h2>
@@ -432,7 +472,6 @@
   </div>
 </section>
 
-<!-- ================= РЕЗУЛЬТАТЫ ================= -->
 <section id="results">
   <div class="container">
     <h2 class="section-title reveal">Ключевые <span class="title-accent">результаты</span></h2>
@@ -447,7 +486,6 @@
   </div>
 </section>
 
-<!-- ================= ПОРТФОЛИО ================= -->
 <section id="portfolio">
   <div class="container">
     <h2 class="section-title reveal">Портфолио <span class="title-accent">и решения</span></h2>
@@ -472,7 +510,6 @@
   </div>
 </section>
 
-<!-- ================= ОПЫТ ================= -->
 <section id="experience">
   <div class="container">
     <h2 class="section-title reveal">Опыт <span class="title-accent">работы</span></h2>
@@ -495,7 +532,7 @@
             <li><b>Регламенты:</b> ввёл единый формат ТЗ, единый процесс разработки, регламент бизнес-требований и единую точку входа обратной связи с заказчиком; выстроил структуру задач в Redmine.</li>
             <li><b>Командные практики:</b> внедрил день тишины — день без встреч для фокусной работы команды.</li>
             <li><b>Автоматизация:</b> 7+ решений — сервис отгулов, конструктор релиз-ноутов, чек-лист приёмки, AI-отчёты, интерактивные инструкции, Telegram-боты и AI-агенты (DeepSeek, Hermes, Kodacode).</li>
-            <li><b>Продукт:</b> за 2 недели погрузился в «Дорожные карты»; участвовал в «Я-Эксперт», провёл приёмку дашбордов на Visiology. Когда команды не было — в сжатые сроки собрал прототипы для Минэкономфинансов и показал заказчику для реализации.</li>
+            <li><b>Продукт:</b> за 2 недели погрузился в «Дорожные карты»; участвовал в «Я-Эксперт», провёл приёмку дашбордов на Visiology. Когда команды не было — в сжатые сроки собрал прототипы решений для Министерства экономики и финансов и показал заказчику для реализации.</li>
           </ul>
         </div>
         <div class="case">
@@ -543,7 +580,6 @@
   </div>
 </section>
 
-<!-- ================= ПРИНЦИПЫ ================= -->
 <section id="principles">
   <div class="container">
     <h2 class="section-title reveal">Как я <span class="title-accent">работаю</span></h2>
@@ -558,7 +594,6 @@
   </div>
 </section>
 
-<!-- ================= НАВЫКИ ================= -->
 <section id="skills">
   <div class="container">
     <h2 class="section-title reveal">Ключевые <span class="title-accent">навыки</span></h2>
@@ -583,7 +618,6 @@
   </div>
 </section>
 
-<!-- ================= ОБРАЗОВАНИЕ ================= -->
 <section id="education">
   <div class="container">
     <h2 class="section-title reveal">Образование и <span class="title-accent">сертификация</span></h2>
@@ -603,7 +637,6 @@
   </div>
 </section>
 
-<!-- ================= ФУТЕР ================= -->
 <footer class="footer-cta" id="contacts">
   <div class="container">
     <h2 class="reveal">Готов взять проект и команду под ответственность — обсудим вашу задачу?</h2>
@@ -624,104 +657,584 @@
 <a href="#" class="to-top" id="toTop" aria-label="Наверх">↑</a>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    /* ---------- ФОТО: сначала photo-164601826.jpg, потом остальные варианты ---------- */
-    var photo = document.getElementById('photo');
-    if (photo) {
-      var photoCandidates = ['photo-164601826.jpg', 'photo.jpg', 'photo.jpeg', 'photo.png', 'photo.webp'];
-      var photoFallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8cff'/%3E%3Cstop offset='1' stop-color='%2338d9a9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='%23101830'/%3E%3Ccircle cx='200' cy='200' r='150' fill='url(%23g)' opacity='0.16'/%3E%3Ctext x='200' y='255' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='150' font-weight='800' fill='url(%23g)'%3E%D0%90%D0%9A%3C/text%3E%3C/svg%3E";
-      var photoIdx = 0;
-      function tryNextPhoto() {
-        if (photoIdx < photoCandidates.length) {
-          photo.src = photoCandidates[photoIdx++];
-        } else {
-          photo.onerror = null;
-          photo.src = photoFallback;
-        }
-      }
-      photo.onerror = tryNextPhoto;
-      /* если файл уже указан в src и успешно загрузился — ничего не делаем */
-      if (!photo.complete || photo.naturalWidth === 0) tryNextPhoto();
+document.addEventListener('DOMContentLoaded', function () {
+  /* ---------- ФОТО ---------- */
+  var photo = document.getElementById('photo');
+  if (photo) {
+    var photoCandidates = ['photo-164601826.jpg', 'photo.jpg', 'photo.jpeg', 'photo.png', 'photo.webp'];
+    var photoFallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f8cff'/%3E%3Cstop offset='1' stop-color='%2338d9a9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' fill='%23101830'/%3E%3Ccircle cx='200' cy='200' r='150' fill='url(%23g)' opacity='0.16'/%3E%3Ctext x='200' y='255' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='150' font-weight='800' fill='url(%23g)'%3E%D0%90%D0%9A%3C/text%3E%3C/svg%3E";
+    var photoIdx = 0;
+    function tryNextPhoto() {
+      if (photoIdx < photoCandidates.length) photo.src = photoCandidates[photoIdx++];
+      else { photo.onerror = null; photo.src = photoFallback; }
     }
+    photo.onerror = tryNextPhoto;
+    if (!photo.complete || photo.naturalWidth === 0) tryNextPhoto();
+  }
 
-    /* ---------- Reveal ---------- */
-    var revealEls = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12 });
-      revealEls.forEach(function (el) { io.observe(el); });
-    } else {
-      revealEls.forEach(function (el) { el.classList.add('visible'); });
-    }
+  /* ---------- Reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else revealEls.forEach(function (el) { el.classList.add('visible'); });
 
-    /* ---------- Счётчики ---------- */
-    var counters = document.querySelectorAll('[data-count]');
-    function animateCounter(el) {
-      var target = parseInt(el.getAttribute('data-count'), 10);
-      var suffix = el.getAttribute('data-suffix') || '';
-      var duration = 1200;
-      var start = performance.now();
-      function tick(now) {
-        var p = Math.min((now - start) / duration, 1);
-        var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        el.textContent = val + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
+  /* ---------- Счётчики ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  function animateCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    var duration = 1200, start = performance.now();
+    function tick(now) {
+      var p = Math.min((now - start) / duration, 1);
+      var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = val + suffix;
+      if (p < 1) requestAnimationFrame(tick);
     }
-    if ('IntersectionObserver' in window) {
-      var cio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { animateCounter(e.target); cio.unobserve(e.target); }
-        });
-      }, { threshold: 0.4 });
-      counters.forEach(function (el) { cio.observe(el); });
-    } else {
-      counters.forEach(animateCounter);
-    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { animateCounter(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else counters.forEach(animateCounter);
 
-    /* ---------- Кнопка «наверх» ---------- */
-    var toTop = document.getElementById('toTop');
-    window.addEventListener('scroll', function () {
-      toTop.classList.toggle('show', window.scrollY > 500);
+  /* ---------- Наверх ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () { toTop.classList.toggle('show', window.scrollY > 500); });
+  toTop.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  function finalizeAll() {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || '');
     });
-    toTop.addEventListener('click', function (e) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+  }
+  window.addEventListener('beforeprint', finalizeAll);
+
+  /* ---------- PDF ---------- */
+  var btnPdf = document.getElementById('btn-pdf');
+  if (btnPdf) btnPdf.addEventListener('click', function (e) {
+    e.preventDefault(); finalizeAll(); setTimeout(function () { window.print(); }, 80);
+  });
+
+  /* =========================================================
+     DOCX: полностью автономная сборка (OOXML + ZIP store)
+     ========================================================= */
+
+  function dataUrlToU8(dataUrl) {
+    var b64 = dataUrl.split(',')[1];
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function photoFromCanvasSync() {
+    var img = document.getElementById('photo');
+    if (!img || !img.complete || !img.naturalWidth) return null;
+    try {
+      var S = 320;
+      var canvas = document.createElement('canvas');
+      canvas.width = S; canvas.height = S;
+      var ctx = canvas.getContext('2d');
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      var scale = Math.max(S / iw, S / ih);
+      var sw = S / scale, sh = S / scale;
+      var sx = (iw - sw) / 2;
+      var sy = (ih - sh) * 0.18;
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, S, S);
+      return dataUrlToU8(canvas.toDataURL('image/jpeg', 0.9));
+    } catch (e) { return null; }
+  }
+
+  async function getPhotoBytes() {
+    var img = document.getElementById('photo');
+    if (img && !img.complete) {
+      await new Promise(function (resolve) {
+        var done = function () { resolve(); };
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        setTimeout(done, 2500);
+      });
+    }
+    var b = photoFromCanvasSync();
+    if (b) return b;
+    try {
+      var src = (img && (img.currentSrc || img.src)) || '';
+      if (src) {
+        var res = await fetch(src);
+        if (res.ok) return new Uint8Array(await res.arrayBuffer());
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function makeZip(files) {
+    var enc = new TextEncoder();
+    var table = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+    function crc32(u8) {
+      var c = 0xFFFFFFFF;
+      for (var i = 0; i < u8.length; i++) c = table[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+    var d = new Date();
+    var dosTime = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF;
+    var dosDate = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+
+    var chunks = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var name = enc.encode(f.name);
+      var data = (f.data instanceof Uint8Array) ? f.data : enc.encode(f.data);
+      var crc = crc32(data);
+
+      var local = new Uint8Array(30 + name.length);
+      var lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, name.length, true);
+      lv.setUint16(28, 0, true);
+      local.set(name, 30);
+      chunks.push(local, data);
+
+      var cd = new Uint8Array(46 + name.length);
+      var cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cd.set(name, 46);
+      central.push(cd);
+      offset += local.length + data.length;
+    });
+
+    var centralSize = central.reduce(function (a, b) { return a + b.length; }, 0);
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob(chunks.concat(central, [eocd]), {
+      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    });
+  }
+
+  function buildDocxBlob(photoBytes) {
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+
+    function run(text, o) {
+      o = o || {};
+      var rpr = '';
+      if (o.font) rpr += '<w:rFonts w:ascii="' + o.font + '" w:hAnsi="' + o.font + '" w:cs="' + o.font + '"/>';
+      if (o.b) rpr += '<w:b/>';
+      if (o.i) rpr += '<w:i/>';
+      if (o.color) rpr += '<w:color w:val="' + o.color + '"/>';
+      if (o.size) rpr += '<w:sz w:val="' + o.size + '"/><w:szCs w:val="' + o.size + '"/>';
+      return '<w:r>' + (rpr ? '<w:rPr>' + rpr + '</w:rPr>' : '') +
+        '<w:t xml:space="preserve">' + esc(text) + '</w:t></w:r>';
+    }
+
+    function para(runsXml, o) {
+      o = o || {};
+      var pPr = '';
+      if (o.keepNext) pPr += '<w:keepNext/>';
+      if (o.border) pPr += '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="' + o.border + '"/></w:pBdr>';
+      if (o.fill) pPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>';
+      if (o.before !== undefined || o.after !== undefined || o.line) {
+        pPr += '<w:spacing' +
+          (o.before !== undefined ? ' w:before="' + o.before + '"' : '') +
+          (o.after !== undefined ? ' w:after="' + o.after + '"' : '') +
+          ' w:line="' + (o.line || 265) + '" w:lineRule="auto"/>';
+      }
+      if (o.ind !== undefined) pPr += '<w:ind w:left="' + o.ind + '"' + (o.hanging ? ' w:hanging="' + o.hanging + '"' : '') + '/>';
+      if (o.align) pPr += '<w:jc w:val="' + o.align + '"/>';
+      return '<w:p>' + (pPr ? '<w:pPr>' + pPr + '</w:pPr>' : '') + runsXml + '</w:p>';
+    }
+
+    function rich(parts, o) {
+      var x = '';
+      parts.forEach(function (p) { x += run(p[0], p[1]); });
+      return para(x, o);
+    }
+
+    function bullet(label, text) {
+      var runs = (label ? run(label + ' ', { b: true, color: '0B1020' }) : '') + run(text);
+      return para(run('•  ', { color: '1E40AF' }) + runs, { ind: 360, hanging: 260, after: 45 });
+    }
+
+    function bulletRuns(runsXml) {
+      return para(run('•  ', { color: '1E40AF' }) + runsXml, { ind: 360, hanging: 260, after: 45 });
+    }
+
+    function sec(t) {
+      return para(run(t, { b: true, color: '1E40AF', size: 26 }), { before: 240, after: 90, keepNext: true, border: '1E40AF' });
+    }
+
+    function cell(width, content, opts) {
+      opts = opts || {};
+      var tcPr = '<w:tcPr><w:tcW w:w="' + width + '" w:type="dxa"/>';
+      if (opts.borders) {
+        tcPr += '<w:tcBorders>' +
+          '<w:top w:val="single" w:sz="4" w:space="0" w:color="D0D7E2"/>' +
+          '<w:left w:val="single" w:sz="4" w:space="0" w:color="D0D7E2"/>' +
+          '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="D0D7E2"/>' +
+          '<w:right w:val="single" w:sz="4" w:space="0" w:color="D0D7E2"/>' +
+          '</w:tcBorders>';
+      }
+      if (opts.fill) tcPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.fill + '"/>';
+      if (opts.mar) {
+        tcPr += '<w:tcMar>' +
+          '<w:top w:w="' + opts.mar[0] + '" w:type="dxa"/>' +
+          '<w:left w:w="' + opts.mar[1] + '" w:type="dxa"/>' +
+          '<w:bottom w:w="' + opts.mar[2] + '" w:type="dxa"/>' +
+          '<w:right w:w="' + opts.mar[3] + '" w:type="dxa"/>' +
+          '</w:tcMar>';
+      }
+      if (opts.valign) tcPr += '<w:vAlign w:val="' + opts.valign + '"/>';
+      tcPr += '</w:tcPr>';
+      return '<w:tc>' + tcPr + content + '</w:tc>';
+    }
+
+    function table(gridCols, rowsXml) {
+      var total = gridCols.reduce(function (a, b) { return a + b; }, 0);
+      var grid = gridCols.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join('');
+      return '<w:tbl><w:tblPr>' +
+        '<w:tblW w:w="' + total + '" w:type="dxa"/>' +
+        '<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>' +
+        '<w:tblLayout w:type="fixed"/>' +
+        '</w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' + rowsXml + '</w:tbl>';
+    }
+
+    function imageRunXml(rid, cx, cy) {
+      return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">' +
+        '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+        '<wp:docPr id="1" name="Photo"/>' +
+        '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+        '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        '<pic:pic>' +
+        '<pic:nvPicPr><pic:cNvPr id="1" name="photo.jpeg"/><pic:cNvPicPr/></pic:nvPicPr>' +
+        '<pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+        '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+        '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+        '</pic:pic></a:graphicData></a:graphic>' +
+        '</wp:inline></w:drawing></w:r>';
+    }
+
+    var body = '';
+
+    /* --- Шапка --- */
+    var left = '';
+    left += para(run('Комиссаров Александр', { b: true, size: 40, color: '0B1020' }), { after: 30 });
+    left += para(run('Руководитель проектов и отдела аналитики', { b: true, size: 23, color: '1E40AF' }), { after: 80 });
+    left += para(run('Руководитель проектов и отдела аналитики. Превращаю непонятные требования в понятные и довожу до приёмки заказчиком: 8+ систем, 56 городских округов МО, команда 35 человек. Снимаю с команды рутину AI-решениями: хаос → управляемый контур.'), { after: 80 });
+    left += bullet(null, '8+ систем для госсектора и 56 городских округов МО — от требований до приёмки заказчиком');
+    left += bullet(null, 'Команда 35 человек: процессы, найм (30+ собеседований, 20+ нанял лично) и регламенты');
+    left += bullet(null, 'AI в продакшене: −80% рутины — 2 ч → 2 мин, 4 ч → 1 мин');
+    left += para(
+      run('+7 916 629-64-84 (MAX)', { b: true }) +
+      run('  ·  alex_komissarov90@bk.ru  ·  Telegram @xoks118  ·  Москва и МО · 36 лет · удалённо (готов к редким встречам в офисе)', { size: 19, color: '444444' }),
+      { before: 80, after: 40 }
+    );
+
+    if (photoBytes) {
+      var rightContent = para(imageRunXml('rId1', 1097280, 1097280), { align: 'right', after: 0 });
+      var headerRow =
+        cell(7200, left, { mar: [0, 0, 0, 120] }) +
+        cell(2700, rightContent, { valign: 'top', mar: [0, 0, 0, 0] });
+      body += table([7200, 2700], '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + headerRow + '</w:tr>');
+    } else {
+      body += left;
+    }
+
+    /* --- Метрики --- */
+    body += sec('Ключевые цифры');
+    var metrics = [
+      ['18', 'лет в ИТ'],
+      ['5', 'ролей за 4 года в «Максимум»'],
+      ['35', 'человек в команде, 10 — аналитики'],
+      ['7+', 'AI-решений и автоматизаций'],
+      ['30+', 'проведённых собеседований'],
+      ['20+', 'нанятых лично'],
+      ['2 ч → 2 мин', 'согласование заявки на отгул'],
+      ['4 ч → 1 мин', 'формирование релиз-ноута']
+    ];
+    var metricRows = '';
+    for (var i = 0; i < metrics.length; i += 4) {
+      var cells = '';
+      for (var j = i; j < i + 4; j++) {
+        var num = metrics[j][0], label = metrics[j][1];
+        var content =
+          para(run(num, { b: true, size: num.length > 7 ? 20 : 28, color: '0B1020' }), { align: 'center', after: 10 }) +
+          para(run(label, { size: 16, color: '444444' }), { align: 'center', after: 0 });
+        cells += cell(2475, content, { borders: true, fill: 'F3F6FB', mar: [90, 60, 90, 60], valign: 'center' });
+      }
+      metricRows += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cells + '</w:tr>';
+    }
+    body += table([2475, 2475, 2475, 2475], metricRows);
+
+    /* --- Признание --- */
+    body += sec('Признание и награды');
+    body += para(run('Работа оценивается не только результатами, но и людьми — коллегами, руководством и министерством.', { color: '444444', size: 19 }), { after: 70 });
+    body += bullet('Благодарность Директора компании:', 'за вклад в развитие цифровых платформ и аналитики в ГБУ МО «Максимум».');
+    body += bullet('Почётная грамота министра энергетики МО:', 'за успешную реализацию проектов в госсекторе.');
+    body += bullet('Диплом «Руководитель проектов»:', 'подтверждённая квалификация управления проектами.');
+
+    /* --- Профиль --- */
+    body += sec('Профиль');
+    body += rich([
+      ['36 лет, в ИТ — 18 лет, 10+ лет — аналитика и 4 года — руководство. В СберТехе внедрял системы, сократившие ручную работу на 80% (до 400+ пользователей). В ГБУ МО «Максимум» за 4 года прошёл путь от старшего аналитика до руководителя проектов и начальника службы разработки; собрал команду из '],
+      ['35 человек', { b: true }],
+      [' (10 frontend, 9 backend, 10 аналитиков, 4 тестировщика, 1 СТП, 1 дизайнер).']
+    ]);
+    body += rich([
+      ['Моя сильная сторона — превращать непонятные требования в понятные: ', { b: true }],
+      ['формализую ожидания бизнеса, выстраиваю процессы и довожу до продукта, который принимает заказчик. '],
+      ['Зона ответственности: ', { b: true }],
+      ['сроки, качество, приёмка и переговоры с заказчиком на уровне министров, их заместителей, руководителей РСО и профильных руководителей. Ставлю цели, снимаю блокеры, развиваю людей.']
+    ]);
+    body += rich([
+      ['Масштаб: ', { b: true }],
+      ['8+ систем; заказчики — МинЭнерго и МинЖКХ; внутренние проекты — РГИС, РПГУ, ЕКЖиП, ЕЦУР; внешние — Россети, МособлЭнерго, Мособлводоканал, Мособлтепло и РСО 56 городских округов МО.']
+    ]);
+    body += para(run('Внедряю AI-решения полного цикла — от идеи и прототипа (Vibe Coding) до продакшена: AI-агенты, Telegram-боты, автоматизация отчётности. В портфеле 7+ решений с измеримым эффектом — от согласования отгулов за 2 минуты до релиз-ноутов за 1 минуту. Выстраиваю партнёрские отношения с заказчиками.'));
+
+    /* --- Что закрываю --- */
+    body += sec('Что я закрываю');
+    body += para(run('Если узнаёте хотя бы один пункт — мне есть что предложить.', { color: '444444', size: 19 }), { after: 70 });
+    body += bullet('Проект буксует:', 'вытащу из «плато»: разложу цели и сроки, расставлю приоритеты, доведу до приёмки заказчиком — без срывов.');
+    body += bullet('Требования и процессы в хаосе:', 'соберу стейкхолдеров, покажу AS-IS / TO-BE в BPMN и UML, наведу порядок в ТЗ, ПМИ, ПЗ и единой точке входа.');
+    body += bullet('Команда тонет в рутине:', 'сниму рутину AI-решениями: учёт, отчётность, приёмка, релизы — люди возвращаются к продукту.');
+    body += bullet('Люди не растут:', 'выстрою зоны ответственности и метрики, проведу воркшопы (10+) и обучение BPMN — люди начинают расти.');
+
+    /* --- Результаты --- */
+    body += sec('Ключевые результаты');
+    body += bullet('Карьерный рост:', '5 ролей за 4 года — каждый шаг с расширением зоны ответственности: от старшего аналитика до руководителя проектов и начальника службы разработки. Благодарность Директора компании — признан лучшим руководителем по итогам года.');
+    body += bullet('Команда и найм:', 'сформировал команду 35 человек и выстроил найм: 30+ собеседований, 20+ нанял лично, тестовые задания, интервью по STAR. Ввёл регламент коммуникации в рабочих чатах.');
+    body += bullet('AI-решения в цифрах:', 'сервис учёта отгулов и переработок — согласование заявки за 2 минуты вместо 2 часов в день; конструктор релиз-ноутов — 1 минута вместо 4 часов; чек-лист приёмки — прозрачная приёмка и меньше споров с заказчиком; интерактивные инструкции на базе ИИ; AI-отчёты для руководства; Telegram-боты и AI-агенты (DeepSeek, Hermes, Kodacode).');
+    body += bullet('Хаос → система:', 'база знаний и описание архитектуры системы, единый формат ТЗ, единый процесс разработки, регламент формирования бизнес-требований; 100+ ТЗ и бизнес-требований различной сложности; структура регистрации задач в Redmine; единая точка входа обратной связи с заказчиком.');
+    body += bullet('Система «ЖКХ-Контур»:', 'успешно прошла экспериментальную эксплуатацию и внедрена в 56 городских округах Московской области. Под моим руководством за 6 месяцев разработана новая версия системы «Цифровая котельная» — программный продукт «ЖКХ-Контур» (ранее ВИС МВИТУ); за её развитие получены две награды.');
+    body += bullet('СберТех:', '−80% трудозатрат на документы; система контроля качества — от пилота на 35 человек до департамента 400+ человек, вошла в ТОП-5 приложений компании.');
+
+    /* --- Портфолио --- */
+    body += sec('Портфолио и решения');
+    body += para(run('Код, сервисы и примеры AI-решений — можно посмотреть вживую.', { color: '444444', size: 19 }), { after: 70 });
+    body += bulletRuns(run('GitHub', { b: true }) + run(' — ') + run('github.com/aleksandrkomissarov515-cmyk', { color: '1E40AF' }));
+    body += bulletRuns(run('Сервис учёта отгулов', { b: true }) + run(' — ') + run('alex.h1n.ru/time/', { color: '1E40AF' }) + run(' — рабочее AI-решение'));
+    body += bulletRuns(run('Регламент Redmine', { b: true }) + run(' — ') + run('alex.h1n.ru/info/', { color: '1E40AF' }) + run(' — интерактивный регламент по ролям'));
+    body += bulletRuns(run('Конструктор релиз-ноутов', { b: true }) + run(' — живое демо, 4 ч → 1 мин'));
+    body += bulletRuns(run('Telegram-бот онбординга', { b: true }) + run(' — onboard_bot, Python, деплой на Railway'));
+
+    /* --- Опыт --- */
+    body += sec('Опыт работы');
+
+    body += para(
+      run('Руководитель проектов · Начальник службы разработки', { b: true, size: 22, color: '0B1020' }) +
+      run('   02.2023 — н.в. · 3 г. 10 мес.', { size: 18, color: '444444' }),
+      { before: 180, after: 20, keepNext: true }
+    );
+    body += para(run('ГБУ МО «Центр развития цифровых технологий «Максимум», Красногорск', { i: true, size: 19, color: '444444' }), { after: 30, keepNext: true });
+    body += para(run('↑ Старший аналитик → Тимлид аналитики → Зам. начальника службы разработки → Начальник службы разработки → Руководитель проектов', { size: 18, color: '1E3A8A' }), { after: 60, fill: 'EEF2FF' });
+    body += rich([['Было: ', { b: true, color: '0F5132' }], ['пришёл в проект без выстроенных бизнес-процессов, базы знаний, архитектуры БД и дизайна; согласование отгулов занимало до 2 часов в день, релиз-ноут готовился 4 часа, приёмка утопала в спорах, инструкции — в статичных документах.']], { after: 60 });
+    body += para(run('Сделал:', { b: true, color: '0F5132' }), { before: 40, after: 20, keepNext: true });
+    body += bullet('Процессы и знания:', 'выстроил с нуля бизнес-процессы, базу знаний, описание архитектуры БД; сформировал дизайн и требования.');
+    body += bullet('Регламенты:', 'ввёл единый формат ТЗ, единый процесс разработки, регламент бизнес-требований и единую точку входа обратной связи с заказчиком; выстроил структуру задач в Redmine.');
+    body += bullet('Командные практики:', 'внедрил день тишины — день без встреч для фокусной работы команды.');
+    body += bullet('Автоматизация:', '7+ решений — сервис отгулов, конструктор релиз-ноутов, чек-лист приёмки, AI-отчёты, интерактивные инструкции, Telegram-боты и AI-агенты (DeepSeek, Hermes, Kodacode).');
+    body += bullet('Продукт:', 'за 2 недели погрузился в «Дорожные карты»; участвовал в «Я-Эксперт», провёл приёмку дашбордов на Visiology. Когда команды не было — в сжатые сроки собрал прототипы решений для Министерства экономики и финансов и показал заказчику для реализации.');
+    body += rich([['Стало: ', { b: true, color: '0F5132' }], ['согласование заявки — 2 минуты вместо 2 часов в день; релиз-ноут — 1 минута вместо 4 часов; приёмка прозрачна, споры сократились; инструкции стали интерактивными. Подготовил преемника на «Дорожные карты» и перешёл к «Цифровой котельной»: под моим руководством за 6 месяцев выпущена новая версия — «ЖКХ-Контур» (ранее ВИС МВИТУ), внедрён в 56 городских округах МО.']], { after: 60 });
+    body += bullet('Управляю командой 35 человек:', 'планирование и сроки, оценка эффективности, развитие каждого. Поддерживаю командную атмосферу; ввёл регламент коммуникации в рабочих чатах.');
+    body += bullet('Провёл 30+ собеседований и нанял лично 20+ человек:', 'первичный отбор и интервью с каждым кандидатом по каждой роли — в свою команду и на другие проекты компании. Разработал материалы тестовых заданий, применяю модель STAR.');
+    body += bullet(null, 'Разработал 100+ ТЗ и бизнес-требований различной сложности.');
+    body += bullet(null, 'Веду коммуникацию с заказчиком: встречи, демонстрации функционала, документация по госзаданию (акты, ПМИ, ПЗ, ТЗ), автоматизированные отчёты на SQL.');
+    body += bullet(null, 'Провожу аудит 5 проектов (вне команды — ещё ~10 аналитиков); провожу тестирование продуктов и готовлю отчёты для руководства.');
+    body += bullet('Провёл 10+ воркшопов', 'для команды и заказчика; обучаю команду BPMN и делюсь опытом с коллегами для повышения их компетенций.');
+
+    body += para(
+      run('Ведущий бизнес-аналитик · Системный аналитик · Product Owner', { b: true, size: 22, color: '0B1020' }) +
+      run('   11.2016 — 12.2022 · 6 лет 2 мес.', { size: 18, color: '444444' }),
+      { before: 180, after: 20, keepNext: true }
+    );
+    body += para(run('SberTech, Москва', { i: true, size: 19, color: '444444' }), { after: 60, keepNext: true });
+    body += bullet('Результат:', 'инициировал и внедрил 3 системы: мониторинг качества данных (−80% трудозатрат), контроль качества по матрице RSCA — пилот на 35 человек, затем весь департамент 400+ человек (ТОП-5 приложений компании), мониторинг задач.');
+    body += bullet('Сервисы:', '4 сервиса на SharePoint (ASP.NET, HTML/CSS/JS) — единое пространство данных отдела, поиск информации быстрее на 80%.');
+    body += bullet('Автоматизация:', 'оптимизировал 20+ отчётов и 5 сервисов; автоматизировал 3 бизнес-процесса: отчётность МСФО, контроль качества, актирование работ.');
+    body += bullet('Проекты:', 'Product Owner системы продуктового учёта (спецификация по ГОСТ 34); в проекте ЦУП — A/B-тестирование ИС и требования к финансовой отчётности.');
+    body += bullet('Аналитика:', 'проектировал MVP, проводил Scrum-митинги, писал ТЗ; участвовал в интеграции 1С с legacy-системами.');
+
+    body += para(
+      run('Ранний опыт (2008 — 2016)', { b: true, size: 22, color: '0B1020' }) +
+      run('   «Черкизово» · «САМСОН» · «Газпром оргэнергогаз» · «Мостранснефтепродукт»', { size: 17, color: '444444' }),
+      { before: 180, after: 60, keepNext: true }
+    );
+    body += bullet('«Черкизово»:', 'начальник отдела АСУ ТП — создал отдел с нуля (4 в прямом подчинении, 15+ в косвенном), внедрил KPI и удалённую поддержку — заявки выполнялись в 2 раза быстрее.');
+    body += bullet('«САМСОН»:', 'системный администратор WMS — база знаний склада, сборка заказа в 2 раза быстрее.');
+    body += bullet('«Газпром оргэнергогаз»:', 'frontend/backend-разработчик — Oracle, SQL/PL-SQL, web-приложения; восстановил СКУД, оптимизировал сервис в 2 раза.');
+    body += bullet('«Мостранснефтепродукт»:', 'техник-программист → администратор БД → администратор ИС — система учёта товародвижения нефтепродукта, −70% трудозатрат.');
+
+    /* --- Принципы --- */
+    body += sec('Как я работаю');
+    [
+      'Результат, а не процесс: заказчик получает работающий продукт и понятный отчёт.',
+      'Берусь за задачи любой сложности — от прототипа до продакшена — и довожу до результата, которым заказчик удовлетворён.',
+      'Сроки — это договорённость, которую я держу.',
+      'Рутину автоматизирую: от идеи — до работающего AI-решения в продакшене.',
+      'Команда — главный актив: учу, доверяю, спрашиваю результат; поддерживаю рабочую атмосферу.',
+      'Хаос превращаю в систему: регламенты, единая точка входа запросов, база знаний.'
+    ].forEach(function (t, idx) {
+      body += rich([
+        [('0' + (idx + 1)) + '  ', { b: true, color: '1E40AF' }],
+        [t]
+      ], { after: 45 });
+    });
+
+    /* --- Навыки --- */
+    body += sec('Ключевые навыки');
+    var skillGroups = [
+      ['Управление', ['Scrum', 'Kanban', 'Waterfall', 'Jira', 'Confluence', 'Redmine', 'Планирование и сроки', 'Оценка эффективности', 'Управление рисками', 'OKR / KPI', 'Стейкхолдер-менеджмент', 'Переговоры', 'Найм и собеседования (STAR, 30+)', 'Воркшопы (10+)', 'Развитие команды']],
+      ['Аналитика и процессы', ['BPMN', 'UML', 'AS-IS / TO-BE', 'User Story', 'Use Story Mapping', 'SMART', 'Aris', 'Draw.io', 'StormBPMN', 'Visio', 'PlantUML']],
+      ['Данные и BI', ['SQL', 'PL/SQL', 'Oracle', 'MS SQL', 'Python', 'pandas', 'Qlik Sense', 'Power BI', 'Yandex DataLens', 'SSRS', 'Visiology', 'Excel / Power Query']],
+      ['AI и интеграции', ['DeepSeek', 'Hermes', 'Kodacode', 'AI-агенты', 'Telegram-боты', 'Vibe Coding', 'Visual Studio Code', 'DataGrip', 'REST / SOAP / GraphQL', 'JSON / XML', 'DWH', 'Микросервисы / SOA', 'Postman', '1С', 'Git', 'HTML / CSS / JS', 'Figma']]
+    ];
+    skillGroups.forEach(function (g) {
+      body += para(run(g[0], { b: true, size: 21, color: '1E40AF' }), { before: 80, after: 20, keepNext: true });
+      body += para(run(g[1].join('  ·  '), { size: 19 }), { after: 60 });
+    });
+
+    /* --- Образование --- */
+    body += sec('Образование и сертификация');
+    body += para(run('НИЯУ МИФИ, 2011', { b: true, size: 21, color: '1E40AF' }), { after: 20, keepNext: true });
+    body += para(run('«Вычислительные машины, комплексы, системы и сети» — инженер.'));
+    body += para(run('Повышение квалификации: диплом «Руководитель проектов».'));
+    body += para(run('Сертификаты и школы', { b: true, size: 21, color: '1E40AF' }), { before: 80, after: 20, keepNext: true });
+    body += rich([['Школа разработки AI-агентов на Vibe Coding', { b: true }], [' — разработка Telegram-ботов и интеграция с сервисами.']]);
+    body += para(run('Сбер Университет (2018–2022): Python, SQL, Agile / Sbergile, DevOps и Git, Big Data, алгоритмы.'));
+    body += para(run('LuxSoft: построение диаграмм UML.'));
+
+    /* --- Контакты --- */
+    body += sec('Контакты и условия');
+    body += para(run('Готов взять проект и команду под ответственность — обсудим вашу задачу?', { b: true, size: 24, color: '0B1020' }), { after: 60 });
+    body += rich([
+      ['от 500 000 ₽ на руки', { b: true, color: '5C3D00' }],
+      ['   ·   удалённо · редкие встречи в офисе   ·   командировки — нет   ·   английский — Intermediate']
+    ], { after: 50 });
+    body += para(run('Комиссаров Александр · Москва и МО · 36 лет · +7 916 629-64-84 (MAX) · alex_komissarov90@bk.ru', { size: 18, color: '555555' }), { after: 0 });
+
+    var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
+      'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+      'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<w:body>' + body +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
+      '<w:pgMar w:top="900" w:right="1000" w:bottom="900" w:left="1000" w:header="400" w:footer="400" w:gutter="0"/>' +
+      '</w:sectPr></w:body></w:document>';
+
+    var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:docDefaults><w:rPrDefault><w:rPr>' +
+      '<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' +
+      '<w:color w:val="222222"/><w:sz w:val="20"/><w:szCs w:val="20"/>' +
+      '</w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="265" w:lineRule="auto"/></w:pPr></w:pPrDefault>' +
+      '</w:docDefaults></w:styles>';
+
+    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Default Extension="jpeg" ContentType="image/jpeg"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      '</Types>';
+
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      '</Relationships>';
+
+    var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      (photoBytes ? '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.jpeg"/>' : '') +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      '</Relationships>';
+
+    var files = [
+      { name: '[Content_Types].xml', data: contentTypes },
+      { name: '_rels/.rels', data: rootRels },
+      { name: 'word/document.xml', data: documentXml },
+      { name: 'word/_rels/document.xml.rels', data: docRels },
+      { name: 'word/styles.xml', data: stylesXml }
+    ];
+    if (photoBytes) files.push({ name: 'word/media/image1.jpeg', data: photoBytes });
+
+    return makeZip(files);
+  }
+
+  var btnDownload = document.getElementById('btn-download');
+  if (btnDownload) {
+    btnDownload.addEventListener('click', async function (e) {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    /* ---------- Скачать DOC ---------- */
-    var btnDownload = document.getElementById('btn-download');
-    if (btnDownload) {
-      btnDownload.addEventListener('click', function (e) {
-        e.preventDefault();
-        var clone = document.documentElement.cloneNode(true);
-        clone.querySelectorAll('script').forEach(function (s) { s.remove(); });
-        var html = '<!DOCTYPE html>' + clone.outerHTML;
-        var blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      var oldText = btnDownload.textContent;
+      btnDownload.textContent = 'Готовим Word…';
+      try {
+        var photoBytes = await getPhotoBytes();
+        var blob = buildDocxBlob(photoBytes);
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = 'Комиссаров_Александр_резюме.doc';
+        a.download = 'Комиссаров_Александр_резюме.docx';
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      });
-    }
-
-    /* ---------- PDF ---------- */
-    var btnPdf = document.getElementById('btn-pdf');
-    if (btnPdf) {
-      btnPdf.addEventListener('click', function (e) {
-        e.preventDefault();
-        window.print();
-      });
-    }
-  });
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      } catch (err) {
+        console.error('DOCX build error:', err);
+        alert('Не удалось собрать DOCX: ' + err.message);
+      } finally {
+        btnDownload.textContent = oldText;
+      }
+    });
+  }
+});
 </script>
 </body>
 </html>
